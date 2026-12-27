@@ -6,7 +6,7 @@ const lookup = {
   project: 'SELECT * FROM projects WHERE id=?',
   task: 'SELECT t.*,p.ws FROM tasks t JOIN projects p ON p.id=t.project WHERE t.id=?'
 };
-// Phân quyền: tìm tài nguyên, rồi kiểm tra vai trò trong workspace chứa nó
+/// Phân quyền: tìm tài nguyên, rồi kiểm tra vai trò trong workspace chứa nó
 export const access = (kind, ...roles) => (req, res, next) => {
   const item = one(lookup[kind], req.params.id) || fail(404, 'Không tìm thấy');
   const m = one('SELECT role FROM members WHERE ws=? AND user=?', item.ws, req.uid);
